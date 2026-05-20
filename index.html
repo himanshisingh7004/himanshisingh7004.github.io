@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himanshi Singh — AI Creative Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f2ec;
+    --teal: #0f6e56;
+    --teal-light: #e6f4f0;
+    --teal-mid: #1d9e7a;
+    --muted: #6b6b6b;
+    --border: #ddd9d0;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(245,242,236,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: 20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(15,110,86,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-light);
+    padding: 0.35rem 0.85rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.25s;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-desc {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 420px;
+    line-height: 1.75;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.4s;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.55s;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #fff;
+    border: 1.5px solid var(--teal);
+  }
+
+  .btn-primary:hover {
+    background: #0a5240;
+    border-color: #0a5240;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    transform: translateY(-1px);
+  }
+
+  /* Hero right — decorative stats */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.5s;
+  }
+
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .stat-card:hover {
+    transform: translateX(6px);
+    box-shadow: -4px 0 0 var(--teal);
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    color: var(--teal);
+    line-height: 1;
+    min-width: 60px;
+  }
+
+  .stat-label {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .stat-label strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 5rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-text p strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tool-tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.35rem 0.85rem;
+    background: var(--teal-light);
+    color: var(--teal);
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-client {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .project-tag {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+
+  .exp-meta { padding-top: 0.15rem; }
+
+  .exp-date {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .exp-org {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--teal);
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .exp-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ── CONTACT ── */
+  .contact-inner {
+    max-width: 560px;
+  }
+
+  .contact-inner p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    line-height: 1.75;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.95rem;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    transform: translateX(4px);
+  }
+
+  .contact-link span { color: var(--muted); font-size: 0.8rem; margin-left: auto; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-right { display: none; }
+    section { padding: 3.5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Himanshi Singh</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none;">
+  <div class="hero-left">
+    <div class="hero-tag">Available · Relocating to Noida</div>
+    <h1 class="hero-name">AI <em>Creative</em><br>Specialist</h1>
+    <p class="hero-desc">I build generative AI workflows that turn brand briefs into polished, client-ready visuals. Six months of commercial experience with major FMCG brands. Electronics engineering foundation. IIT research background.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label"><strong>Major FMCG Brands</strong>Glow & Lovely · CloseUp · Soultari</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">10+</div>
+      <div class="stat-label"><strong>AI Tools in Production</strong>Midjourney · Runway · Dall-E · ElevenLabs · more</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2×</div>
+      <div class="stat-label"><strong>IIT Research Experience</strong>IIT Indore · IIT Roorkee</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">Top 5%</div>
+      <div class="stat-label"><strong>NPTEL — Nationally</strong>Fuzzy Set Logic & Systems · ELITE + SILVER</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label reveal">Background</div>
+  <h2 class="section-title reveal">The gap I fill</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Most designers don't know how to prompt AI well. Most AI people can't interpret a brand brief. I've spent six months doing both — <strong>translating client briefs into production-ready generative AI outputs</strong> for some of India's most recognised consumer brands.</p>
+      <p>My background in electronics engineering gives me a systems-level understanding of how AI models work, not just how to use them on the surface. My research at <strong>IIT Indore</strong> (ML data annotation) and <strong>IIT Roorkee</strong> (Intelligent Transport Systems) means I understand the full pipeline — from raw data to deployed model.</p>
+      <p>I build prompt libraries, document AI workflows as team playbooks, and evaluate outputs critically against real brand standards. That end-to-end ownership is what separates commercial AI work from experimentation.</p>
+    </div>
+    <div class="reveal">
+      <p style="font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem;">Tools & Technologies</p>
+      <div class="tools-grid">
+        <span class="tool-tag">Midjourney</span>
+        <span class="tool-tag">Dall-E</span>
+        <span class="tool-tag">Runway Gen</span>
+        <span class="tool-tag">Pika AI</span>
+        <span class="tool-tag">Luma Labs</span>
+        <span class="tool-tag">ElevenLabs</span>
+        <span class="tool-tag">Suno AI</span>
+        <span class="tool-tag">Ideogram</span>
+        <span class="tool-tag">ChatGPT-4</span>
+        <span class="tool-tag">Claude</span>
+        <span class="tool-tag">Prompt Engineering</span>
+        <span class="tool-tag">ML Annotation</span>
+        <span class="tool-tag">SQL</span>
+        <span class="tool-tag">HTML & CSS</span>
+        <span class="tool-tag">R-Studio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label reveal">Selected Work</div>
+  <h2 class="section-title reveal">Client Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-client">Glow & Lovely · HUL</div>
+      <div class="project-title">AI Visual Campaign</div>
+      <p class="project-desc">Built a generative AI workflow to deliver high-volume, brand-aligned visual assets for one of India's most recognised skincare brands. Created a reusable prompt library capturing skin tone diversity, lifestyle context, and product placement. Managed the full brief-to-delivery loop.</p>
+      <div class="project-tags">
+        <span class="project-tag">Midjourney</span>
+        <span class="project-tag">ChatGPT-4</span>
+        <span class="project-tag">Prompt Library</span>
+        <span class="project-tag">Brand Design</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-client">CloseUp · Unilever</div>
+      <div class="project-title">Generative Brand Content</div>
+      <p class="project-desc">Encoded CloseUp's bold, youth-focused brand personality into AI generation parameters — benchmarked Midjourney vs Dall-E per shot type, extended into short-form video using Runway Gen. Documented the full workflow as a team playbook for non-technical replication.</p>
+      <div class="project-tags">
+        <span class="project-tag">Dall-E</span>
+        <span class="project-tag">Midjourney</span>
+        <span class="project-tag">Runway Gen</span>
+        <span class="project-tag">Motion Content</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-client">Soultari</div>
+      <div class="project-title">AI Brand Identity</div>
+      <p class="project-desc">Led AI-assisted visual identity work for a wellness brand — logo concepts, mood boards, and marketing visuals. Managed the full iteration loop from brief interpretation through generation, evaluation, and refinement to client sign-off.</p>
+      <div class="project-tags">
+        <span class="project-tag">Ideogram</span>
+        <span class="project-tag">Midjourney</span>
+        <span class="project-tag">Dall-E</span>
+        <span class="project-tag">Brand Identity</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label reveal">Career</div>
+  <h2 class="section-title reveal">Experience & Research</h2>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">Apr 2024 – Sep 2024</div>
+        <div class="exp-org">TheAgence, Indore</div>
+      </div>
+      <div>
+        <div class="exp-role">AI Creative Specialist</div>
+        <p class="exp-desc">Built generative AI visual workflows for FMCG clients using Midjourney, Dall-E, Runway, and GPT-4. Developed reusable prompt libraries per brand, evaluated outputs against client guidelines, and documented approaches as internal playbooks.</p>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">Feb 2024 – Mar 2024</div>
+        <div class="exp-org">IIT Indore, CS Dept.</div>
+      </div>
+      <div>
+        <div class="exp-role">ML Research Intern</div>
+        <p class="exp-desc">Annotated Indian road traffic footage for an ML training dataset. Developed edge-case checklists for ambiguous scenarios to maintain labelling consistency. Contributed to active research improving AI model performance on Indian road conditions.</p>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">May 2023 – Jul 2023</div>
+        <div class="exp-org">IIT Roorkee, CTRANS</div>
+      </div>
+      <div>
+        <div class="exp-role">Research Intern — ITS</div>
+        <p class="exp-desc">Conducted structured literature review on Intelligent Transportation Systems for tier-3 Indian cities. Synthesised findings on traffic patterns and smart transport technologies within a multidisciplinary research team.</p>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">May 2021 – May 2023</div>
+        <div class="exp-org">Gopali YWS, IITKGP</div>
+      </div>
+      <div>
+        <div class="exp-role">Fundraising Head</div>
+        <p class="exp-desc">Led fundraising for India's youngest student-run NGO. Secured funding for three events, managed 15+ volunteers, built donor relationships, and was re-elected for two consecutive terms.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Let's Talk</div>
+  <h2 class="section-title reveal">Get in Touch</h2>
+  <div class="contact-inner reveal">
+    <p>I'm actively looking for roles in AI creative production, content strategy, or AI training — based in Noida from this month. If you have something that could use this skill set, I'd love to hear about it.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:himanshisingh7004@gmail.com">
+        ✉ himanshisingh7004@gmail.com
+        <span>Email →</span>
+      </a>
+      <a class="contact-link" href="tel:+917566377439">
+        ✆ +91-7566377439
+        <span>Call →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Himanshi Singh · AI Creative Specialist</span>
+  <span>Noida, India · Available immediately</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
